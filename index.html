@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5A's Printing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE: calm, minimal, confident — a local press that does things right.
+   IDEA: a clean sheet of paper — white space, thin rules, nothing extra.
+   PICTURE: the 5A's symbol, large, on a pale sky field.
+   COLOUR and TYPE: brand navy #012e6d, brand sky #0fa5df, ink #111; Figtree 800 + Figtree.
+   LAYOUT: hero, services list, products, how to order, quote form, contact. */
+:root{color-scheme:light dark;
+--navy:#012e6d;--sky:#0fa5df;
+--bg:light-dark(#ffffff,#011a40);--ink:light-dark(#111111,#eef3fb);--head:light-dark(#012e6d,#ffffff);
+--soft:light-dark(#5b6475,#a9b8d4);--line:light-dark(#e3e8f0,#173562);--tint:light-dark(#eef8fd,#02234f);--field:light-dark(#fff,#011a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{color:var(--head);font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:18px;line-height:1.3;font-weight:700}
+p{margin:0}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.wrap{max-width:1120px;margin:0 auto}
+.lead{font-size:17px;color:var(--soft);max-width:56ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--navy);color:#fff}
+:root[data-theme=dark] .btn,.dk .btn{background:var(--sky);color:#011a40}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--sky);color:#011a40}}
+.btn.line{background:transparent;color:var(--head);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.nowrap{white-space:nowrap}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px max(5vw,20px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;color:var(--head)}
+.brand img{width:32px;height:32px}
+.nav nav{display:flex;gap:2px;margin-left:auto}
+.nav nav a{text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;color:var(--soft);font-weight:500}
+.nav nav a:hover{color:var(--head)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--sky);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.2vw,58px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.mark{aspect-ratio:1;background:var(--tint);border-radius:28px;display:grid;place-items:center}
+.mark img{width:62%;height:auto}
+@media (prefers-reduced-motion:no-preference){.mark img{animation:in .9s cubic-bezier(.2,.8,.2,1) both}@keyframes in{from{opacity:0;transform:rotate(-30deg) scale(.9)}}}
+
+/* lists */
+.rows{margin-top:40px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row p{color:var(--soft)}
+.row h3 i{font-style:normal;color:var(--sky);margin-right:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 56px;margin-top:40px}
+.two div{padding:20px 0;border-top:1px solid var(--line)}
+.two p{color:var(--soft);margin-top:4px}
+
+/* clients */
+.clients{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.clients li{padding:22px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:700;color:var(--head);display:flex;align-items:center;min-height:76px}
+
+/* shops */
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:40px}
+.shopcard{display:grid;gap:2px;padding:22px;border:1px solid var(--line);border-radius:16px;text-decoration:none}
+.shopcard b{font-size:20px;color:var(--head)}
+.shopcard span{color:var(--soft);font-size:15px}
+a.shopcard[href]:hover{border-color:var(--sky)}
+a.shopcard[href] span::after{content:" →";color:var(--sky)}
+
+/* BIR note */
+.note-band{background:var(--navy);color:#fff}
+.note-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.note-band h2{color:#fff;font-size:clamp(24px,3vw,32px)}
+.note-band p{color:#bcd0ec;margin-top:8px;max-width:56ch}
+.note-band .btn{background:var(--sky);color:#011a40}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px;margin-top:40px;counter-reset:s}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--sky);color:var(--sky);font-weight:700;margin-bottom:16px}
+.step p{color:var(--soft);margin-top:6px}
+
+/* quote */
+.quote{background:var(--tint)}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.contactline{margin-top:24px;color:var(--soft);font-size:15px}
+.contactline b{color:var(--ink)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;align-content:start;gap:6px;font-weight:500;font-size:14px;color:var(--soft)}
+label.full{grid-column:1/-1}
+label em{font-style:normal;color:#c0392b}
+.bad{border-color:#c0392b!important}
+input,select,textarea{font:16px Figtree,sans-serif;padding:12px 14px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky)}
+textarea{min-height:110px;resize:vertical}
+.err{color:#c0392b;font-size:14px;grid-column:1/-1;min-height:1em}
+.ok{grid-column:1/-1;font-weight:700;color:#1e8a4c;display:none}
+.ok.on{display:block}
+#q-send[disabled]{opacity:.6;cursor:wait}
+.out{grid-column:1/-1;display:none;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:20px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.55 Figtree,sans-serif;margin:0 0 16px}
+.outbtns{display:flex;flex-wrap:wrap;gap:10px}
+.small{font-size:13px;color:var(--soft);margin-top:12px}
+
+/* footer */
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+footer h3{font-size:15px;margin-bottom:8px}
+footer p{color:var(--soft)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--sky)}
+.copy{max-width:1120px;margin:24px auto 0;font-size:13px;color:var(--soft)}
+
+@media (max-width:860px){
+ .hero .wrap,.quote .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+ .mark{max-width:320px;width:100%}
+ .row{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media (max-width:600px){
+ .nav nav{display:none}
+ .nav .btn{margin-left:auto;min-height:44px;padding:0 18px;font-size:15px}
+ form{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{display:flex;flex-direction:column-reverse;align-items:flex-start}
+ .mark{max-width:180px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <a class="brand" href="#top"><img src="mark.png" alt="">5A's Printing</a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#products">Products</a><a href="#clients">Clients</a><a href="#shop">Shop</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#quote">Get a quote</a>
+ </div>
+</header>
+
+<section class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <span class="tag">BIR-accredited printer · Muntinlupa City</span>
+   <h1>Printing Bright Ideas.</h1>
+   <p class="lead">Receipts, invoices, forms, menus and marketing materials for hotels, restaurants, event venues and growing businesses.</p>
+   <div class="ctas">
+    <a class="btn" href="#quote">Request a quote</a>
+    <a class="btn line" href="tel:+639989203817">0998 920 3817</a>
+   </div>
+  </div>
+  <div class="mark"><img src="mark.png" alt="5A's Printing symbol"></div>
+ </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+ <div class="wrap">
+  <h2>Services</h2>
+  <div class="rows">
+   <div class="row"><h3>Offset printing</h3><p>Best value for large runs — receipts, invoices, forms, letterheads and envelopes.</p></div>
+   <div class="row"><h3>Digital printing</h3><p>Fast, full-colour short runs — flyers, menus, stickers, certificates and calling cards.</p></div>
+   <div class="row"><h3>BIR permit application</h3><p>We help you secure your Authority to Print so your receipts and invoices are compliant.</p></div>
+   <div class="row"><h3>Graphic design</h3><p>We design or update your forms, menus and marketing materials, ready to print.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="products" style="padding-top:0">
+ <div class="wrap">
+  <h2>What we print</h2>
+  <p class="lead">Can't find what you need? Just ask.</p>
+  <div class="two">
+   <div><h3>Official receipts &amp; sales invoices</h3><p>Serially numbered, pads of 50, 2–4 copies.</p></div>
+   <div><h3>Continuous invoices, receipts &amp; forms</h3><p>Computer forms for dot-matrix printers, serially numbered.</p></div>
+   <div><h3>Carbonless forms</h3><p>Vouchers, order slips and delivery receipts.</p></div>
+   <div><h3>Menus &amp; menu covers</h3><p>Covers, holders, folders, tent cards and in-room materials.</p></div>
+   <div><h3>Business stationery</h3><p>Calling cards, letterheads, envelopes and certificates.</p></div>
+   <div><h3>Marketing materials</h3><p>Flyers, brochures, posters and stickers.</p></div>
+   <div><h3>Colored bond forms</h3><p>Booklet forms for in-house use and checklists.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="clients" style="padding-top:0">
+ <div class="wrap">
+  <h2>Trusted by</h2>
+  <p class="lead">Hotels, restaurants, event venues and businesses we've printed for.</p>
+  <ul class="clients">
+   <li>Dusit Hotel</li>
+   <li>City Garden Grand Hotel</li>
+   <li>City Garden Hotel Makati</li>
+   <li>City Garden Suites</li>
+   <li>Rizal Park Hotel</li>
+   <li>Coro Hotel</li>
+   <li>Plaza Ibarra</li>
+   <li>Casa Ibarra</li>
+   <li>Villa Ibarra</li>
+   <li>Dunkin' Donuts</li>
+   <li>The Original Buko Pie</li>
+   <li>BYD</li>
+   <li>Esquiretech Corp.</li>
+   <li>Tri-Phil International</li>
+   <li>First Advantage</li>
+   <li>KME Design &amp; Construction</li>
+  </ul>
+ </div>
+</section>
+
+<section class="note-band band">
+ <div class="wrap">
+  <div>
+   <h2>A BIR-accredited printer</h2>
+   <p>Your receipts and invoices must come from an accredited printer. We print them right and help with the permit.</p>
+  </div>
+  <a class="btn" href="#quote">Ask about receipts</a>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>How to order</h2>
+  <div class="steps">
+   <div class="step"><h3>Send your details</h3><p>Item, size, quantity and copies — or a sample of your current form.</p></div>
+   <div class="step"><h3>Get a quotation</h3><p>We email you a clear quotation, usually within the day.</p></div>
+   <div class="step"><h3>Approve the layout</h3><p>Check the proof before we print.</p></div>
+   <div class="step"><h3>Print and deliver</h3><p>Delivered around Muntinlupa and Metro Manila, or pick up at our shop.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="quote band" id="quote">
+ <div class="wrap">
+  <div>
+   <h2>Request a quote</h2>
+   <p class="lead">Fill this in and tap Send. Your request comes straight to our email.</p>
+   <p class="contactline">Email <b>5aceprinting@gmail.com</b><br>Mobile <b class="nowrap">0998 920 3817</b> · Landline <b class="nowrap">8571-1862</b></p>
+  </div>
+  <form id="qf" novalidate>
+   <label><span>Name <em>*</em></span><input id="q-name" autocomplete="name" data-req="Name"></label>
+   <label><span>Company</span><input id="q-co" autocomplete="organization"></label>
+   <label><span>Mobile number <em>*</em></span><input id="q-mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" data-req="Mobile number"></label>
+   <label><span>Email <em>*</em></span><input id="q-email" type="email" autocomplete="email" placeholder="name@company.com" data-req="Email"></label>
+   <label class="full"><span>Item <em>*</em></span>
+    <select id="q-item">
+     <option>Official receipts / sales invoices</option><option>Continuous invoices / receipts / forms</option><option>Carbonless forms</option><option>Menus / menu covers</option><option>Calling cards / stationery</option><option>Flyers / brochures / posters</option><option>Stickers / labels</option><option>BIR permit (ATP) assistance</option><option>Graphic design only</option><option>Something else</option>
+    </select>
+   </label>
+   <label><span>Size <em>*</em></span><input id="q-size" placeholder="e.g. 8.5 x 5.5 in" data-req="Size"></label>
+   <label><span>Quantity <em>*</em></span><input id="q-qty" placeholder="e.g. 20 pads" data-req="Quantity"></label>
+   <label class="full"><span>Other details</span><textarea id="q-notes" placeholder="Copies, colours, paper, deadline, delivery address"></textarea></label>
+   <p class="small" style="grid-column:1/-1;margin:0"><em>*</em> Required</p>
+   <p class="err" id="q-err" role="alert"></p>
+   <input type="checkbox" name="botcheck" id="q-bot" tabindex="-1" autocomplete="off" style="display:none">
+   <div style="grid-column:1/-1"><button class="btn" type="submit" id="q-send">Send my request</button></div>
+   <p class="ok" id="q-ok" role="status"></p>
+   <div class="out" id="q-out" aria-live="polite">
+    <p class="small" id="q-fail" style="margin:0 0 12px"></p>
+    <pre id="q-text"></pre>
+    <div class="outbtns">
+     <button class="btn" type="button" id="q-copy">Copy message</button>
+     <a class="btn line" id="q-mail" href="#">Email</a>
+     <a class="btn line" id="q-sms" href="#">Text</a>
+    </div>
+    <p class="small">If a button doesn't open your app, copy the message and send it to 5aceprinting@gmail.com or 0998 920 3817.</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="shop">
+ <div class="wrap">
+  <h2>Shop online</h2>
+  <p class="lead">Order ready-made forms and print items from our online stores. Search for <b>5A's Printing</b>.</p>
+  <div class="shops">
+   <a class="shopcard" data-url="https://shopee.ph/shop/15685247" target="_blank" rel="noopener"><b>Shopee</b><span>5A's Printing</span></a>
+   <a class="shopcard" data-url="https://www.lazada.com.ph/shop/5as-printing" target="_blank" rel="noopener"><b>Lazada</b><span>5A's Printing</span></a>   <a class="shopcard" data-url="https://www.facebook.com/203517249659292" target="_blank" rel="noopener"><b>Facebook</b><span>5A's Printing</span></a>
+   <a class="shopcard" data-url="https://www.instagram.com/5asprinting/" target="_blank" rel="noopener"><b>Instagram</b><span>@5asprinting</span></a>
+   <a class="shopcard" data-url="https://maps.google.com/?cid=6470163497276236418" target="_blank" rel="noopener"><b>Google</b><span>Find us on Google Maps</span></a>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="contact" style="padding-bottom:32px">
+ <div class="wrap">
+  <div><a class="brand" href="#top"><img src="mark.png" alt="">5A's Printing</a><p style="margin-top:10px">Printing Bright Ideas</p></div>
+  <div><h3>Visit</h3><p>Unit 714 GF Bldg 7 Muntinlupa Bliss<br>Putatan, Muntinlupa City<br><a href="https://maps.google.com/?cid=6470163497276236418" target="_blank" rel="noopener">View on Google Maps</a></p></div>
+  <div><h3>Call or text</h3><p><a href="tel:+639989203817" class="nowrap">0998 920 3817</a><br><a href="tel:+63285711862" class="nowrap">8571-1862</a><br><a href="viber://chat?number=%2B639989203817">Viber</a> · <a href="https://wa.me/639989203817" target="_blank" rel="noopener">WhatsApp</a></p></div>
+  <div><h3>Email &amp; social</h3><p><a href="mailto:5aceprinting@gmail.com">5aceprinting@gmail.com</a><br><a href="#shop">Facebook · Instagram · Shopee · Lazada</a></p></div>
+ </div>
+ <p class="copy">© 2026 5A's Printing</p>
+</footer>
+
+<script>
+{
+ const $=id=>document.getElementById(id);
+ // Google Form that receives quote requests (Google emails 5aceprinting@gmail.com on each new response).
+ // GF_ID = the long id in the form's link (docs.google.com/forms/d/e/<GF_ID>/viewform). Leave blank to only show the copy/email/text buttons.
+ const GF_ID='1FAIpQLSfWlQNSE_QleQC8UznBoWr3Z9GjGYAwirELDSTx4Fgczrlpug';
+ // entry.<number> of each question in the Google Form
+ const GF={name:'entry.1196450443',company:'entry.2008714339',mobile:'entry.237869881',email:'entry.1492796742',item:'entry.419402143',size:'entry.908439626',qty:'entry.979543567',details:'entry.196823003'};
+ for(const a of document.querySelectorAll('.shopcard')){const u=a.dataset.url;if(/^https:\/\//.test(u))a.href=u}
+ $('qf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const missing=[];
+  for(const el of document.querySelectorAll('[data-req]')){const bad=!el.value.trim();el.classList.toggle('bad',bad);if(bad)missing.push(el.dataset.req)}
+  const em=$('q-email'),mo=$('q-mobile');
+  if(em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){em.classList.add('bad');missing.push('a valid email')}
+  if(mo.value.trim()&&mo.value.replace(/\D/g,'').length<10){mo.classList.add('bad');missing.push('a valid mobile number')}
+  if(missing.length){$('q-err').textContent='Please fill in: '+missing.join(', ')+'.';document.querySelector('.bad')?.focus();return}
+  $('q-err').textContent='';
+  const name=$('q-name').value.trim();
+  const rows=[['Name',name],['Company',$('q-co').value.trim()],['Mobile',mo.value.trim()],['Email',em.value.trim()],['Item',$('q-item').value],['Size',$('q-size').value.trim()],['Quantity',$('q-qty').value.trim()],['Details',$('q-notes').value.trim()]].filter(r=>r[1]);
+  const text='Hi 5A’s Printing! I’d like to request a quotation.\n\n'+rows.map(r=>r[0]+': '+r[1]).join('\n');
+  $('q-text').textContent=text;
+  $('q-mail').href='mailto:5aceprinting@gmail.com?subject='+encodeURIComponent('Quotation request - '+$('q-item').value)+'&body='+encodeURIComponent(text);
+  $('q-sms').href='sms:+639989203817?body='+encodeURIComponent(text);
+  $('q-ok').classList.remove('on');$('q-out').classList.remove('on');$('q-fail').textContent='';
+  const showButtons=msg=>{$('q-fail').textContent=msg||'';$('q-out').classList.add('on');$('q-out').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  if(!GF_ID){showButtons('Send this message to us using one of the buttons below.');return}
+  if($('q-bot').checked)return;
+  const btn=$('q-send');btn.disabled=true;btn.textContent='Sending…';
+  try{
+   const vals={name,company:$('q-co').value.trim(),mobile:mo.value.trim(),email:em.value.trim(),item:$('q-item').value,size:$('q-size').value.trim(),qty:$('q-qty').value.trim(),details:$('q-notes').value.trim()};
+   // Post to Google Forms through a hidden form + iframe (works from any page, no CORS issues).
+   await new Promise((resolve,reject)=>{
+    let frame=$('gf-frame');
+    if(!frame){frame=document.createElement('iframe');frame.name=frame.id='gf-frame';frame.hidden=true;document.body.appendChild(frame)}
+    const f=document.createElement('form');
+    f.action='https://docs.google.com/forms/d/e/'+GF_ID+'/formResponse';f.method='POST';f.target='gf-frame';f.hidden=true;
+    for(const k in GF)if(GF[k]){const i=document.createElement('input');i.type='hidden';i.name=GF[k];i.value=vals[k];f.appendChild(i)}
+    document.body.appendChild(f);
+    const done=()=>{clearTimeout(t);frame.onload=null;f.remove();resolve()};
+    const t=setTimeout(()=>{frame.onload=null;f.remove();navigator.onLine?resolve():reject(new Error('offline'))},8000);
+    frame.onload=done;
+    f.submit();
+   });
+   $('q-ok').textContent='Thank you, '+name+'! Your request was sent. We’ll reply by email or text, usually within the day.';
+   $('q-ok').classList.add('on');$('qf').reset();
+  }catch(err){
+   showButtons('Sorry, we couldn’t send it automatically. Please send it with one of these buttons:');
+  }finally{btn.disabled=false;btn.textContent='Send my request'}
+ });
+ $('q-copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('q-text').textContent);$('q-copy').textContent='Copied!'}
+  catch(err){$('q-copy').textContent='Select the text to copy'}
+  setTimeout(()=>{$('q-copy').textContent='Copy message'},2500);
+ });
+}
+</script>
+</body>
+</html>
